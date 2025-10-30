@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>温暖鼓励</title>
+    <title>温暖鼓励弹窗</title>
     <style>
         * {
             margin: 0;
@@ -20,16 +20,13 @@
         }
         
         .container {
-            padding: 20px;
+            padding: 30px 20px;
             text-align: center;
             height: 100vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
-        }
-        
-        .header {
-            margin-bottom: 40px;
+            align-items: center;
         }
         
         .title {
@@ -43,170 +40,206 @@
             font-size: 16px;
             color: #8B4513;
             opacity: 0.8;
-        }
-        
-        .button-group {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            margin: 30px 0;
+            margin-bottom: 40px;
         }
         
         .btn {
             background: linear-gradient(135deg, #FFB6C1 0%, #FF69B4 100%);
             color: white;
             border: none;
-            padding: 18px;
-            border-radius: 25px;
-            font-size: 18px;
+            padding: 20px 40px;
+            border-radius: 30px;
+            font-size: 20px;
             font-weight: bold;
             cursor: pointer;
-            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+            box-shadow: 0 6px 20px rgba(255, 105, 180, 0.4);
             transition: all 0.3s ease;
+            margin: 10px;
         }
         
         .btn:active {
             transform: scale(0.95);
         }
         
-        .btn-special {
-            background: linear-gradient(135deg, #87CEEB 0%, #1E90FF 100%);
+        .btn-clear {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #8B4513;
+            padding: 15px 30px;
+            font-size: 16px;
         }
         
-        .message-popup {
+        /* 弹窗样式 */
+        .popup-window {
             position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%) scale(0.8);
             background: white;
-            padding: 30px;
             border-radius: 20px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            z-index: 1000;
-            opacity: 0;
-            transition: all 0.3s ease;
-            max-width: 80%;
+            padding: 25px;
             text-align: center;
+            z-index: 1000;
+            min-width: 250px;
+            max-width: 300px;
+            animation: popupAppear 0.5s ease-out;
+            border: 3px solid #FFB6C1;
         }
         
-        .message-popup.show {
-            opacity: 1;
-            transform: translate(-50%, -50%) scale(1);
+        @keyframes popupAppear {
+            0% {
+                opacity: 0;
+                transform: scale(0.8) translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
         }
         
-        .message-text {
+        .popup-text {
             font-size: 20px;
             color: #D2691E;
-            margin-bottom: 20px;
-            line-height: 1.5;
+            font-weight: bold;
+            line-height: 1.4;
+            margin-bottom: 15px;
         }
         
-        .close-btn {
+        .popup-close {
             background: #FF6B6B;
             color: white;
             border: none;
-            padding: 12px 24px;
-            border-radius: 20px;
-            font-size: 16px;
+            padding: 8px 16px;
+            border-radius: 15px;
+            font-size: 14px;
             cursor: pointer;
         }
         
-        .footer {
+        .status {
+            margin-top: 30px;
             color: #8B4513;
             font-size: 14px;
-            opacity: 0.6;
-            margin-top: 40px;
+            background: rgba(255,255,255,0.3);
+            padding: 10px 20px;
+            border-radius: 20px;
         }
         
         .emoji {
             font-size: 24px;
-            margin: 5px;
+            margin: 0 5px;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <div class="header">
-            <div class="title"><span class="emoji">🌻</span> 温暖鼓励 <span class="emoji">🌻</span></div>
-            <div class="subtitle">点击按钮，收获今日份温暖</div>
-        </div>
+        <div class="title"><span class="emoji">🌻</span> 温暖鼓励弹窗 <span class="emoji">🌻</span></div>
+        <div class="subtitle">点击按钮，弹出多个温暖鼓励窗口</div>
         
-        <div class="button-group">
-            <button class="btn" onclick="showMessage()">
-                <span class="emoji">✨</span> 随机鼓励 <span class="emoji">✨</span>
-            </button>
-            <button class="btn btn-special" onclick="showSpecialMessage()">
-                <span class="emoji">💝</span> 特别祝福 <span class="emoji">💝</span>
-            </button>
-        </div>
+        <button class="btn" onclick="createMultiplePopups()">
+            <span class="emoji">✨</span> 弹出多个鼓励窗口 <span class="emoji">✨</span>
+        </button>
         
-        <div class="footer">
-            <div>分享温暖 · 传递正能量</div>
-            <div>❤️ 送给最好的你 ❤️</div>
+        <button class="btn btn-clear" onclick="clearAllPopups()">
+            <span class="emoji">🧹</span> 清除所有弹窗
+        </button>
+        
+        <div class="status" id="status">
+            已弹出: <span id="popupCount">0</span> 个鼓励窗口
         </div>
-    </div>
-
-    <div class="message-popup" id="messagePopup">
-        <div class="message-text" id="popupText">这里是鼓励消息</div>
-        <button class="close-btn" onclick="closePopup()">关闭</button>
     </div>
 
     <script>
+        // 温暖鼓励话语库
         const messages = [
-            "亲爱的，你今天看起来特别棒！🌟",
-            "相信自己，你比想象中更强大！💪",
-            "每一步努力都在让你变得更好！📈",
-            "保持微笑，好运自然会来！😊",
-            "你的存在让世界更美好！🌈",
-            "今天也是充满希望的一天！🌞",
-            "慢慢来，比较快！🐢",
-            "你已经做得很好了！👍",
-            "坚持下去，美好在前方！🎯",
-            "你是独一无二的存在！🎨"
+            "你是最棒的！🌟", "今天也要加油哦！💪", "相信自己，你能行！✨",
+            "每一步都是进步！📈", "微笑面对每一天！😊", "坚持就是胜利！🎯",
+            "你的努力终将开花！🌺", "世界因你而美丽！🌈", "保持积极的心态！☀️",
+            "你是独一无二的！🎨", "阳光总在风雨后！🌦️", "今天会是美好的一天！🌞",
+            "你值得所有的美好！💖", "慢慢来，比较快！🐢", "你已经做得很好了！👍",
+            "别放弃，曙光在前！🌅", "你的存在让世界更温暖！🔥", "每天都是新的开始！🌱",
+            "你比想象中更强大！💪", "一切都会好起来的！🦋", "保持热爱，奔赴山海！⛰️",
+            "继续闪耀吧！⭐", "感恩当下的每一刻！🙏", "你的笑容很有感染力！😄"
         ];
         
-        const specialMessages = [
-            "你是我心中最闪亮的星！⭐",
-            "感谢有你，让生活更精彩！🙏",
-            "你的笑容能治愈一切烦恼！😄",
-            "继续发光吧，小太阳！🔥",
-            "世界因你而更加温暖！🌍"
-        ];
+        let popupCount = 0;
+        const activePopups = [];
         
-        function showMessage() {
-            const randomIndex = Math.floor(Math.random() * messages.length);
-            showPopup(messages[randomIndex]);
-        }
-        
-        function showSpecialMessage() {
-            const randomIndex = Math.floor(Math.random() * specialMessages.length);
-            showPopup(specialMessages[randomIndex]);
-        }
-        
-        function showPopup(text) {
-            const popup = document.getElementById('messagePopup');
-            const textElement = document.getElementById('popupText');
+        // 创建多个弹窗
+        function createMultiplePopups() {
+            // 一次弹出3-5个窗口
+            const popupNumber = Math.floor(Math.random() * 3) + 3;
             
-            textElement.textContent = text;
-            popup.classList.add('show');
-        }
-        
-        function closePopup() {
-            const popup = document.getElementById('messagePopup');
-            popup.classList.remove('show');
-        }
-        
-        // 点击背景关闭弹窗
-        document.getElementById('messagePopup').addEventListener('click', function(e) {
-            if (e.target === this) {
-                closePopup();
+            for (let i = 0; i < popupNumber; i++) {
+                setTimeout(() => {
+                    createSinglePopup();
+                }, i * 300); // 每个弹窗间隔300毫秒
             }
-        });
+        }
+        
+        // 创建单个弹窗
+        function createSinglePopup() {
+            const message = messages[Math.floor(Math.random() * messages.length)];
+            
+            // 创建弹窗元素
+            const popup = document.createElement('div');
+            popup.className = 'popup-window';
+            
+            // 随机位置（避免重叠）
+            const screenWidth = window.innerWidth;
+            const screenHeight = window.innerHeight;
+            const left = Math.random() * (screenWidth - 300) + 50;
+            const top = Math.random() * (screenHeight - 200) + 50;
+            
+            popup.style.left = left + 'px';
+            popup.style.top = top + 'px';
+            
+            // 随机背景色
+            const colors = [
+                'linear-gradient(135deg, #FFE4E1, #FFDAB9)',
+                'linear-gradient(135deg, #FFF0F5, #FFE4E1)',
+                'linear-gradient(135deg, #FFFACD, #FFE4B5)',
+                'linear-gradient(135deg, #F0FFF0, #E0FFFF)',
+                'linear-gradient(135deg, #FFEFD5, #FFF5EE)'
+            ];
+            popup.style.background = colors[Math.floor(Math.random() * colors.length)];
+            
+            // 弹窗内容
+            popup.innerHTML = `
+                <div class="popup-text">${message}</div>
+                <button class="popup-close" onclick="closeSinglePopup(this.parentElement)">关闭</button>
+            `;
+            
+            document.body.appendChild(popup);
+            activePopups.push(popup);
+            popupCount++;
+            
+            updateStatus();
+        }
+        
+        // 关闭单个弹窗
+        function closeSinglePopup(popup) {
+            const index = activePopups.indexOf(popup);
+            if (index > -1) {
+                activePopups.splice(index, 1);
+            }
+            popup.remove();
+            updateStatus();
+        }
+        
+        // 清除所有弹窗
+        function clearAllPopups() {
+            activePopups.forEach(popup => {
+                popup.remove();
+            });
+            activePopups.length = 0;
+            popupCount = 0;
+            updateStatus();
+        }
+        
+        // 更新状态显示
+        function updateStatus() {
+            document.getElementById('popupCount').textContent = popupCount;
+        }
         
         // 微信内优化
-        document.addEventListener('WeixinJSBridgeReady', function() {
-            // 微信环境优化
-        });
+        document.addEventListener('touchstart', function() {}, {passive: true});
     </script>
 </body>
 </html>
