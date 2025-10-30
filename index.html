@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>温暖鼓励</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            background: linear-gradient(135deg, #FFE4E1 0%, #FFDAB9 100%);
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .container {
+            padding: 20px;
+            text-align: center;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .header {
+            margin-bottom: 40px;
+        }
+        
+        .title {
+            font-size: 28px;
+            color: #D2691E;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            color: #8B4513;
+            opacity: 0.8;
+        }
+        
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #FFB6C1 0%, #FF69B4 100%);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .btn:active {
+            transform: scale(0.95);
+        }
+        
+        .btn-special {
+            background: linear-gradient(135deg, #87CEEB 0%, #1E90FF 100%);
+        }
+        
+        .message-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            z-index: 1000;
+            opacity: 0;
+            transition: all 0.3s ease;
+            max-width: 80%;
+            text-align: center;
+        }
+        
+        .message-popup.show {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+        
+        .message-text {
+            font-size: 20px;
+            color: #D2691E;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        
+        .close-btn {
+            background: #FF6B6B;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        
+        .footer {
+            color: #8B4513;
+            font-size: 14px;
+            opacity: 0.6;
+            margin-top: 40px;
+        }
+        
+        .emoji {
+            font-size: 24px;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="title"><span class="emoji">🌻</span> 温暖鼓励 <span class="emoji">🌻</span></div>
+            <div class="subtitle">点击按钮，收获今日份温暖</div>
+        </div>
+        
+        <div class="button-group">
+            <button class="btn" onclick="showMessage()">
+                <span class="emoji">✨</span> 随机鼓励 <span class="emoji">✨</span>
+            </button>
+            <button class="btn btn-special" onclick="showSpecialMessage()">
+                <span class="emoji">💝</span> 特别祝福 <span class="emoji">💝</span>
+            </button>
+        </div>
+        
+        <div class="footer">
+            <div>分享温暖 · 传递正能量</div>
+            <div>❤️ 送给最好的你 ❤️</div>
+        </div>
+    </div>
+
+    <div class="message-popup" id="messagePopup">
+        <div class="message-text" id="popupText">这里是鼓励消息</div>
+        <button class="close-btn" onclick="closePopup()">关闭</button>
+    </div>
+
+    <script>
+        const messages = [
+            "亲爱的，你今天看起来特别棒！🌟",
+            "相信自己，你比想象中更强大！💪",
+            "每一步努力都在让你变得更好！📈",
+            "保持微笑，好运自然会来！😊",
+            "你的存在让世界更美好！🌈",
+            "今天也是充满希望的一天！🌞",
+            "慢慢来，比较快！🐢",
+            "你已经做得很好了！👍",
+            "坚持下去，美好在前方！🎯",
+            "你是独一无二的存在！🎨"
+        ];
+        
+        const specialMessages = [
+            "你是我心中最闪亮的星！⭐",
+            "感谢有你，让生活更精彩！🙏",
+            "你的笑容能治愈一切烦恼！😄",
+            "继续发光吧，小太阳！🔥",
+            "世界因你而更加温暖！🌍"
+        ];
+        
+        function showMessage() {
+            const randomIndex = Math.floor(Math.random() * messages.length);
+            showPopup(messages[randomIndex]);
+        }
+        
+        function showSpecialMessage() {
+            const randomIndex = Math.floor(Math.random() * specialMessages.length);
+            showPopup(specialMessages[randomIndex]);
+        }
+        
+        function showPopup(text) {
+            const popup = document.getElementById('messagePopup');
+            const textElement = document.getElementById('popupText');
+            
+            textElement.textContent = text;
+            popup.classList.add('show');
+        }
+        
+        function closePopup() {
+            const popup = document.getElementById('messagePopup');
+            popup.classList.remove('show');
+        }
+        
+        // 点击背景关闭弹窗
+        document.getElementById('messagePopup').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closePopup();
+            }
+        });
+        
+        // 微信内优化
+        document.addEventListener('WeixinJSBridgeReady', function() {
+            // 微信环境优化
+        });
+    </script>
+</body>
+</html>
